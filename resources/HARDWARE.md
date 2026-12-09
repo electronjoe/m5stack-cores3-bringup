@@ -40,7 +40,7 @@ Run `scripts/fetch-resources.sh` to download the `resources/vendor/` PDFs and `.
 | CS | G3 | doc + src + hw | docs, m5gfx `cores3::display_cs`; hw 2026-12-09 |
 | RST | via AW9523B IO expander (`display_rst = -1`) | doc + src + hw | docs, m5gfx `cores3::display_rst`; hw 2026-12-09 |
 | Backlight | via AXP2101 DLDO1 | doc + src + hw | docs, m5u; hw 2026-12-09 |
-| Touch controller | FT6336U capacitive touch (I2C 0x38, INT G21). Single tap & drag work accurately; two fingers report `T:1` at the averaged midpoint (single-centroid panel behaviour). | doc + src + hw | docs, m5gfx `cores3::touch_int`; hw 2026-12-09 |
+| Touch controller | FT6336U capacitive touch (I2C 0x38, INT G21). Single tap & drag work accurately. **Multi-touch caveat:** self-capacitance ITO routing merges side-by-side (same-Y) fingers into `T:1` at the averaged midpoint; vertically separated (above/below) fingers can barely trigger `T:2`, making 2-finger gestures (e.g. pinch-zoom) impractical — design UIs for **single-touch**. | doc + src + hw | docs, m5gfx `cores3::touch_int`; hw 2026-12-09 |
 
 ## Internal I2C bus: SDA G12, SCL G11 (I2C port 1)
 
@@ -98,7 +98,7 @@ Run `scripts/fetch-resources.sh` to download the `resources/vendor/` PDFs and `.
 - [x] 8 MB Quad PSRAM is detected and `psram_free` is reported at boot. **hw 2026-12-09** (`SPI SRAM memory test OK`, `psram_free=8385860 bytes`, 320x240 `M5Canvas` allocated in PSRAM).
 - [x] 1 px orange perimeter border is visible on all four edges of the 320 x 240 display. **hw 2026-12-09** (`ILI9342E` detected).
 - [x] AXP2101 battery %, voltage (mV), and charging state read plausibly (with DinBase battery switch `S1` ON). **hw 2026-12-09** (with `S1` OFF, voltage floats 0.7-2.3 V at `0%`; with `S1` ON over USB-C, settles to ~4.1 V `CHG` and fuel-gauge `%` begins ramping up).
-- [x] FT6336U capacitive touch tracks single taps and drags accurately across the screen. **hw 2026-12-09** (note: two-finger touch reports `T:1` at the averaged midpoint — single-centroid behaviour on this panel).
+- [x] FT6336U capacitive touch tracks single taps and drags accurately across the screen. **hw 2026-12-09** (multi-touch caveat: side-by-side fingers merge to `T:1` at the midpoint; vertically separated fingers barely trigger `T:2` — treat as single-touch for practical UIs).
 - [x] Internal I2C scan on G12/G11 finds all 9 expected devices (`0x21`, `0x23`, `0x34`, `0x36`, `0x38`, `0x40`, `0x51`, `0x58`, `0x69`). **hw 2026-12-09** (`9/9 OK`, 0 extra devices, both in boot serial log and on-screen I2C Scan tab).
 - [ ] Download mode procedure (hold RST ~2-3 s until green LED lights) confirmed (not needed yet; normal USB-Serial/JTAG reset flashed directly).
 - [ ] Functional tests of audio (ES7210 + AW88298), IMU/mag (BMI270 + BMM150), LTR-553ALS, BM8563 RTC, microSD, Wi-Fi, and GC0308 camera.

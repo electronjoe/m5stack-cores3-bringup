@@ -12,7 +12,7 @@ The same portable app runs in two places:
 
 Most work should be done and checked in the simulator, which takes seconds. Hardware is only for checking the parts the simulator can't model.
 
-**Hardware status:** first run on a real M5Stack CoreS3 + DinBase on 2026-12-09. Boot (`board_M5StackCoreS3`), 16 MB flash, 8 MB Quad PSRAM (`8,385,860` bytes free), `ILI9342E` display + 1 px perimeter border, `img <hash>`, all 9/9 internal I2C devices (`0x21..0x69`), AXP2101 battery/charging (with DinBase slide switch `S1` ON), and FT6336U single-touch tap/drag are confirmed. Note that two-finger touch on this panel reports `T:1` at the averaged midpoint. Other peripherals remain unchecked: see the checklist at the bottom of `resources/HARDWARE.md`. Don't describe any hardware behaviour as working unless it has been checked on a device and recorded there with status **hw**.
+**Hardware status:** first run on a real M5Stack CoreS3 + DinBase on 2026-12-09. Boot (`board_M5StackCoreS3`), 16 MB flash, 8 MB Quad PSRAM (`8,385,860` bytes free), `ILI9342E` display + 1 px perimeter border, `img <hash>`, all 9/9 internal I2C devices (`0x21..0x69`), AXP2101 battery/charging (with DinBase slide switch `S1` ON), and FT6336U single-touch tap/drag are confirmed. **Touch caveat:** although FT6336U advertises 2-point touch, self-capacitance routing merges horizontal fingers into `T:1` and only barely triggers `T:2` when stacked vertically — design UIs for single-touch. Other peripherals remain unchecked: see the checklist at the bottom of `resources/HARDWARE.md`. Don't describe any hardware behaviour as working unless it has been checked on a device and recorded there with status **hw**.
 
 ## Commands
 
