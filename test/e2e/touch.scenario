@@ -1,0 +1,20 @@
+# Interactive capacitive touch test: single tap, drag crosshair, 2-point touch, clear.
+build 65bd27c 1a2b3c4d
+battery 92 4120 discharging
+
+tap 90 95
+tap 215 150
+snapshot touch_taps
+
+touch_down 0 120 110
+touch_move 0 165 130
+snapshot touch_drag
+
+touch_down 1 245 85
+snapshot touch_multi
+
+touch_up 0
+touch_up 1
+# Tap Clear button (x=266, y=218 is inside kActionRect {220, 204, 92, 28}).
+tap 266 218
+snapshot touch_cleared

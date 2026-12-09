@@ -1,0 +1,33 @@
+# Builds and renders
+build/
+out/
+
+# Bazel (convenience symlinks; personal flags)
+/bazel-*
+/user.bazelrc
+
+# Nix / direnv
+.direnv/
+result
+
+# ESP-IDF
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+
+# Local WiFi credentials (copied from firmware/wifi_config.hpp.example; never commit)
+firmware/wifi_config.local.hpp
+
+# Downloaded datasheets (copyrighted; fetched by scripts/fetch-resources.sh)
+resources/vendor/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc

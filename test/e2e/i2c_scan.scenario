@@ -1,0 +1,13 @@
+# Internal I2C bus self-test: all 9 CoreS3 chips OK, then camera missing + extra Grove chip.
+build 65bd27c 1a2b3c4d
+battery 78 3940 discharging
+
+# Tap "I2C Scan" tab (inside kTabI2cRect {114, 204, 100, 28}).
+tap 164 218
+snapshot i2c_all_ok
+
+# Simulate missing GC0308 camera (0x21) and an extra device at 0x44, then tap "Rescan".
+i2c_missing 21
+i2c_present 44
+tap 266 218
+snapshot i2c_missing_cam

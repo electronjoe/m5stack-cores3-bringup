@@ -1,0 +1,35 @@
+# Bazel build of the host simulator and tests. (The firmware is ESP-IDF.)
+#
+#   bazel test //...                         # = make check-fast
+#   bazel run //test/e2e:update_goldens      # = make goldens
+#   bazel run //test/e2e:snapshot            # = make snapshot
+#   bazel run //firmware:build               # = make fw (ESP-IDF, not hermetic)
+#   bazel run //firmware:flash               # = make flash
+#
+# Run inside the Nix dev shell (direnv or `nix develop`): the C++ toolchain is
+# Bazel's auto-configured one, which picks up the shell's CC (clang on macOS,
+# gcc on Linux). See bazel/TOOLCHAIN.md for the hermetic options.
+module(name = "m5stack_cores3_bringup")
+
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_cc", version = "0.2.29")
+bazel_dep(name = "rules_shell", version = "0.10.0")
+
+# Tools the Nix dev shell puts on PATH, made visible to Bazel as labels:
+#   @host_sdl2//:sdl2              SDL2 headers + libs from pkg-config (macOS only)
+#   @host_tools//:clang-format     the shell's clang-format
+host = use_extension("//bazel:host.bzl", "host")
+use_repo(host, "host_sdl2", "host_tools")
+
+# --- Third-party sources -----------------------------------------------------
+# M5GFX and M5Unified stay git submodules in third_party/, because the ESP-IDF
+# firmware build uses the same checkout. @m5gfx wraps the submodule in place.
+# Being an external repo, its headers are -isystem (external_include_paths in
+# .bazelrc), so our -Werror doesn't apply to them.
+new_local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
+new_local_repository(
+    name = "m5gfx",
+    build_file = "//third_party:m5gfx.BUILD",
+    path = "third_party/M5GFX",
+)

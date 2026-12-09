@@ -1,0 +1,7 @@
+# name	url	sha256 (filled by scripts/fetch-resources.sh --pin)
+cores3-schematic	https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/490/Sch_M5_CoreS3_v1.0.pdf	58a15454eccb11d2668e1a9a3ad85943b9a58b104c5f1ed137b790192ec27c04
+dinbase-schematic	https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/559/SCH_DinBase_V1.1.pdf	91298e0fbfb2b73b92f8d53a6f24dd68f543e40adba93f3be1b686b515515af2
+ili9342e-datasheet	https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/644/ILI9342E.pdf	2bcca2655e73d4b569583e518dc64b514678dea6ccb8b3ed8bfcf081bdc0c188
+esp32-s3-datasheet	https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf	2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f
+esp32-s3-trm	https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf	4484bf8a69035ec42a731c58c64ada6fbd1f1618c5559409f134d9ea083f444f
+bmi270-datasheet	https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf	0dab40659d3a8598af76a0b2da1fd8a216aeb87254541632c89145f974694af7

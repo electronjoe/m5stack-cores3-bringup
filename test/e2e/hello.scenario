@@ -1,0 +1,8 @@
+# Boot screen and header status updates (build info, battery, uptime).
+build 65bd27c 1a2b3c4d
+battery 87 4080 charging
+snapshot hello_boot
+
+wait 65000
+battery 84 3960 discharging
+snapshot hello_tick
