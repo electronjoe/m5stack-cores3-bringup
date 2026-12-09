@@ -5,6 +5,7 @@
 #include <cstdio>
 
 #include "app/app.hpp"
+#include "driver/gpio.h"
 #include "drivers/cores3_i2c.hpp"
 #include "esp_app_desc.h"
 #include "esp_heap_caps.h"
@@ -17,6 +18,32 @@ namespace {
 
 constexpr const char* kTag = "main";
 constexpr uint32_t kI2cHz = 400000;
+constexpr gpio_num_t kTouchIntPin = GPIO_NUM_21;  // resources/HARDWARE.md (FT6336U INT)
+// M5Unified Touch_Class throttles reads within TOUCH_MIN_UPDATE_MSEC (4 ms).
+constexpr uint32_t kTouchMinIntervalMs = 5;
+constexpr uint32_t kActiveFrameMs = 16;
+
+void IRAM_ATTR touch_isr_handler(void* arg) {
+  BaseType_t woken = pdFALSE;
+  vTaskNotifyGiveFromISR(static_cast<TaskHandle_t>(arg), &woken);
+  if (woken == pdTRUE) portYIELD_FROM_ISR();
+}
+
+void setup_touch_irq(TaskHandle_t task) {
+  // M5.begin() already configured GPIO21 as input with pull-up for FT6336U INT.
+  // Add a falling-edge interrupt so the main loop can sleep when idle and wake
+  // immediately on any quick tap.
+  gpio_set_intr_type(kTouchIntPin, GPIO_INTR_NEGEDGE);
+  const esp_err_t srv = gpio_install_isr_service(0);
+  if (srv != ESP_OK && srv != ESP_ERR_INVALID_STATE) {
+    ESP_LOGW(kTag, "gpio_install_isr_service failed: %s", esp_err_to_name(srv));
+    return;
+  }
+  const esp_err_t add = gpio_isr_handler_add(kTouchIntPin, touch_isr_handler, task);
+  if (add != ESP_OK) {
+    ESP_LOGW(kTag, "gpio_isr_handler_add(G%d) failed: %s", kTouchIntPin, esp_err_to_name(add));
+  }
+}
 
 class EspClock : public hal::Clock {
  public:
@@ -109,11 +136,44 @@ extern "C" void app_main(void) {
     return;
   }
 
+  setup_touch_irq(xTaskGetCurrentTaskHandle());
+
+  bool first_frame = true;
+  bool was_touching = false;
+  uint32_t last_drawn_sec = 0;
+  uint32_t last_update_ms = 0;
+
   for (;;) {
+    const uint32_t now_ms = clock.millis();
+    const uint32_t since_update = now_ms - last_update_ms;
+    if (!first_frame && since_update < kTouchMinIntervalMs) {
+      vTaskDelay(pdMS_TO_TICKS(kTouchMinIntervalMs - since_update));
+    }
+
     M5.update();
+    last_update_ms = clock.millis();
     app.update();
-    app.render(canvas);
-    canvas.pushSprite(0, 0);
-    vTaskDelay(pdMS_TO_TICKS(16));
+
+    const bool touching = app.active_touch_count() > 0;
+    const uint32_t now_sec = last_update_ms / 1000;
+    const bool dirty = first_frame || touching || was_touching || (now_sec != last_drawn_sec);
+
+    if (dirty) {
+      app.render(canvas);
+      canvas.pushSprite(0, 0);
+      last_drawn_sec = now_sec;
+      first_frame = false;
+    }
+    was_touching = touching;
+
+    // While a finger is down (or INT is still low), sample at ~60 Hz for smooth
+    // dragging and prompt release. While idle, sleep until GPIO21 fires on the
+    // next touch or the 1-second uptime/battery tick arrives.
+    uint32_t wait_ms = kActiveFrameMs;
+    if (!touching && gpio_get_level(kTouchIntPin) != 0) {
+      const uint32_t rem = 1000 - (clock.millis() % 1000);
+      wait_ms = rem < 10 ? 10 : rem;
+    }
+    ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(wait_ms));
   }
 }

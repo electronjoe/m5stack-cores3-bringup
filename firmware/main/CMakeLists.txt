@@ -6,4 +6,4 @@ idf_component_register(
     main.cpp
     ${SRC_ROOT}/app/app.cpp
   INCLUDE_DIRS . ${SRC_ROOT}
-  REQUIRES M5Unified M5GFX esp_timer esp_app_format)
+  REQUIRES M5Unified M5GFX esp_timer esp_app_format esp_driver_gpio)

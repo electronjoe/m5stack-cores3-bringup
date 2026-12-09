@@ -40,7 +40,7 @@ Run `scripts/fetch-resources.sh` to download the `resources/vendor/` PDFs and `.
 | CS | G3 | doc + src + hw | docs, m5gfx `cores3::display_cs`; hw 2026-12-09 |
 | RST | via AW9523B IO expander (`display_rst = -1`) | doc + src + hw | docs, m5gfx `cores3::display_rst`; hw 2026-12-09 |
 | Backlight | via AXP2101 DLDO1 | doc + src + hw | docs, m5u; hw 2026-12-09 |
-| Touch controller | FT6336U capacitive touch (I2C 0x38, INT G21). Single tap & drag work accurately. **Multi-touch caveat:** self-capacitance ITO routing merges side-by-side (same-Y) fingers into `T:1` at the averaged midpoint; vertically separated (above/below) fingers can barely trigger `T:2`, making 2-finger gestures (e.g. pinch-zoom) impractical — design UIs for **single-touch**. | doc + src + hw | docs, m5gfx `cores3::touch_int`; hw 2026-12-09 |
+| Touch controller | FT6336U capacitive touch (I2C 0x38, INT G21; falling-edge ISR on G21 wakes main task cleanly for quick taps). Single tap & drag work accurately. **Multi-touch caveat:** self-capacitance ITO routing merges side-by-side (same-Y) fingers into `T:1` at the averaged midpoint; vertically separated (above/below) fingers can barely trigger `T:2`, making 2-finger gestures (e.g. pinch-zoom) impractical — design UIs for **single-touch**. | doc + src + hw | docs, m5gfx `cores3::touch_int`; hw 2026-12-09 |
 
 ## Internal I2C bus: SDA G12, SCL G11 (I2C port 1)
 
