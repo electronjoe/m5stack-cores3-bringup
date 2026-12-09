@@ -15,9 +15,9 @@ A template for new [M5Stack CoreS3 (K128)](https://docs.m5stack.com/en/core/Core
 
 ## Status
 
-- **Simulator and tests:** built and verified on macOS (UBSan) and Linux CI (ASan + UBSan) with byte-identical goldens.
+- **Simulator and tests:** pass on macOS (UBSan) and Linux CI (ASan + UBSan) with byte-identical goldens.
 - **Firmware:** builds cleanly locally and in CI (`espressif/idf:v6.1.1`).
-- **Hardware:** pending first run on a real CoreS3 — see the verification checklist in [resources/HARDWARE.md](resources/HARDWARE.md).
+- **Hardware:** first run on a real M5Stack CoreS3 + DinBase on 2026-12-09: flashes cleanly over USB-C (`/dev/cu.usbmodem101`), boots as `board_M5StackCoreS3` with 16 MB flash and 8 MB Quad PSRAM (`8,385,860` bytes free), detects the `ILI9342E` panel with the 1 px orange border visible on all 4 edges, matches `img <hash>`, reports all **9/9** internal I2C devices `OK`, reads AXP2101 battery voltage/charging once the DinBase battery switch (`S1`) is ON, and tracks single taps and drags accurately (note: two-finger touch reports `T:1` at the averaged midpoint). Remaining unchecked peripherals are tracked in [resources/HARDWARE.md](resources/HARDWARE.md).
 
 ## Built-in bring-up views
 

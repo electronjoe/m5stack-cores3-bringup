@@ -12,7 +12,7 @@ The same portable app runs in two places:
 
 Most work should be done and checked in the simulator, which takes seconds. Hardware is only for checking the parts the simulator can't model.
 
-**Hardware status:** not yet confirmed on a real CoreS3 device. See the checklist at the bottom of `resources/HARDWARE.md`. Don't describe any hardware behaviour as working unless it has been checked on a device and recorded there with status **hw**.
+**Hardware status:** first run on a real M5Stack CoreS3 + DinBase on 2026-12-09. Boot (`board_M5StackCoreS3`), 16 MB flash, 8 MB Quad PSRAM (`8,385,860` bytes free), `ILI9342E` display + 1 px perimeter border, `img <hash>`, all 9/9 internal I2C devices (`0x21..0x69`), AXP2101 battery/charging (with DinBase slide switch `S1` ON), and FT6336U single-touch tap/drag are confirmed. Note that two-finger touch on this panel reports `T:1` at the averaged midpoint. Other peripherals remain unchecked: see the checklist at the bottom of `resources/HARDWARE.md`. Don't describe any hardware behaviour as working unless it has been checked on a device and recorded there with status **hw**.
 
 ## Commands
 
@@ -83,6 +83,7 @@ snapshot name                      # render -> name.png, compared to test/e2e/go
 ## Gotchas
 
 - **Quad PSRAM, not Octal:** CoreS3 uses GPIOs 35-37 for the LCD/SD SPI bus, which overlap ESP32-S3 Octal PSRAM pins. Keep `CONFIG_SPIRAM_MODE_QUAD=y` in `firmware/sdkconfig.defaults`.
+- **DinBase battery switch (`S1`):** The DinBase has a physical slide switch between `BAT+` and `BUS_BAT`. When OFF, AXP2101 reads a floating/bouncing ~0.7-2.3 V (`0%`). Flip `S1` ON to connect the 500 mAh battery.
 - **Shared LCD / SD SPI bus (G35):** G35 is both Display D/C and microSD MISO. Let `M5GFX` / `M5Unified` manage bus sharing.
 - **ASan on macOS:** ASan from Nix's LLVM deadlocks at startup on macOS 26. macOS host builds therefore use UBSan only, and Linux CI runs ASan + UBSan.
 - **M5GFX on desktop:** it needs a platform backend to compile. Linux uses its framebuffer backend; macOS uses SDL2. Tests only draw into an `M5Canvas` and never open a window or device. M5GFX is built without sanitizers because it does intentional misaligned stores.
