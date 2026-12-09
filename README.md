@@ -71,6 +71,25 @@ bazel run //firmware:monitor             # = make monitor
 2. Rename the project in `firmware/CMakeLists.txt` (`project(...)`), `Makefile` (`FW_ELF`), and `MODULE.bazel`. Update this README and `LICENSE`.
 3. Replace the bring-up app in `src/app/`, plus its scenarios and goldens in `test/e2e/`. Keep `make check-fast` green as you go.
 
+## Reference demos & peripheral bring-up guides
+
+Every CoreS3 peripheral has official reference examples — either already checked out in `third_party/M5Unified/examples/` or linked upstream for future bring-up (see [resources/INDEX.md](resources/INDEX.md) for the full map):
+
+| Peripheral / Capability | Local submodule example | Upstream reference demo / driver |
+|---|---|---|
+| **Display (ILI9342C 320×240)** | `third_party/M5Unified/examples/Basic/Displays`, `third_party/M5GFX/examples/` | [M5CoreS3 `display`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/display) |
+| **Capacitive Multi-Touch (FT6336U)** | `third_party/M5Unified/examples/Basic/Touch` | [M5CoreS3 `touch`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/touch) |
+| **Power & PMU (AXP2101 + AW9523B, battery, 5V out)** | `third_party/M5Unified/examples/Basic/Axp2101` | [M5CoreS3 `power`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/power) / [`wakeup`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/wakeup) |
+| **6-Axis IMU + Magnetometer (BMI270 + BMM150)** | `third_party/M5Unified/examples/Basic/Imu` | [M5CoreS3 `imu`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/imu) |
+| **Proximity & Ambient Light (LTR-553ALS-WA)** | — | [M5CoreS3 `ltr553`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/ltr553) |
+| **0.3 MP Camera (GC0308)** | — | [M5CoreS3 `camera`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/camera), [espressif/esp32-camera](https://github.com/espressif/esp32-camera) |
+| **Dual Microphones (ES7210)** | `third_party/M5Unified/examples/Basic/Microphone`, `Advanced/Mic_FFT` | [M5CoreS3 `mic`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/mic) / [`mic_wav_record`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/mic_wav_record) |
+| **1W Speaker (AW88298)** | `third_party/M5Unified/examples/Basic/Speaker`, `Advanced/Speaker_SD_wav_file` | [M5CoreS3 `speaker`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/speaker) |
+| **RTC & Timed Wake (BM8563)** | `third_party/M5Unified/examples/Basic/Rtc` | [M5CoreS3 `rtc`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/rtc) |
+| **microSD Card (shared SPI with LCD)** | `third_party/M5Unified/examples/Advanced/Speaker_SD_wav_file` | [M5CoreS3 `sdcard`](https://github.com/m5stack/M5CoreS3/tree/main/examples/Basic/sdcard) |
+| **Grove Ports A/B/C, M-BUS, Wi-Fi, BLE, USB OTG** | — | [ESP-IDF v6.1.1 examples](https://github.com/espressif/esp-idf/tree/v6.1.1/examples) (`wifi`, `bluetooth`, `peripherals/usb`, `peripherals/i2c`, `peripherals/uart`) |
+| **Full Factory User Demo (all-in-one)** | — | [m5stack/CoreS3-UserDemo](https://github.com/m5stack/CoreS3-UserDemo) |
+
 ## Hardware notes
 
 - **Board:** M5Stack CoreS3 (K128) — ESP32-S3, 16 MB flash, 8 MB **Quad** PSRAM (`CONFIG_SPIRAM_MODE_QUAD=y`).

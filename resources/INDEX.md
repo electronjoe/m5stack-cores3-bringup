@@ -20,15 +20,22 @@ Start with **[HARDWARE.md](HARDWARE.md)**. It lists every pin, address and part,
 
 **Library-backed chips:** AXP2101, AW9523B, FT6336U, ES7210, AW88298 and BM8563 are driven directly by `M5GFX` and `M5Unified` in `third_party/`, which serve as the practical code reference.
 
-## Library source (pinned git submodules)
+## Library source & local examples (pinned git submodules)
 
 | Path | Version | Use it for |
 |---|---|---|
-| `third_party/M5GFX` | 0.3.1 | drawing API (`LGFXBase.hpp`), fonts, CoreS3 board/panel/camera pin data (`src/board_detect/m5/generated/esp32s3_board_data.hpp`) |
-| `third_party/M5Unified` | 0.3.1 | power (AXP2101/AW9523B), touch (FT6336U), speaker, mic, IMU/mag, RTC, internal I2C (`M5.In_I2C`) |
+| `third_party/M5GFX` | 0.3.1 | drawing API (`LGFXBase.hpp`), fonts, CoreS3 board/panel/camera pin data (`src/board_detect/m5/generated/esp32s3_board_data.hpp`), `examples/` |
+| `third_party/M5Unified` | 0.3.1 | power (AXP2101/AW9523B), touch (FT6336U), speaker (AW88298), mic (ES7210), IMU/mag (BMI270+BMM150), RTC (BM8563), internal I2C (`M5.In_I2C`) |
+| `third_party/M5Unified/examples/Basic/` | 0.3.1 | `Axp2101`, `Button`, `Displays`, `Imu`, `Microphone`, `Rtc`, `Speaker`, `Touch` |
+| `third_party/M5Unified/examples/Advanced/` | 0.3.1 | `Mic_FFT`, `Speaker_SD_wav_file`, `Bluetooth_with_ESP32A2DP`, `WebRadio_with_ESP8266Audio` |
 
-## Online references (not mirrored)
+## Upstream reference demos & docs (not mirrored)
 
-- ESP-IDF docs, for the version in `.idf-version`: https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32s3/
-- M5Stack CoreS3 docs: https://docs.m5stack.com/en/core/CoreS3
-- M5Stack CoreS3 camera guide (for future GC0308 follow-up): https://docs.m5stack.com/en/core/CoreS3/camera
+- **Official CoreS3 hardware docs:** https://docs.m5stack.com/en/core/CoreS3
+- **Official CoreS3 programming guide:** https://docs.m5stack.com/en/arduino/m5cores3/program
+- **Official CoreS3 factory all-in-one demo:** https://github.com/m5stack/CoreS3-UserDemo
+- **Official M5CoreS3 library & per-peripheral examples** (`button`, `camera`, `display`, `imu`, `ltr553`, `mic`, `mic_wav_record`, `power`, `rtc`, `sdcard`, `speaker`, `touch`, `wakeup`, plus `Module/` and `Unit/`): https://github.com/m5stack/M5CoreS3/tree/main/examples
+- **GC0308 camera driver (ESP-IDF component, deferred in v1):** https://github.com/espressif/esp32-camera
+- **ESP-IDF v6.1.1 docs & peripheral examples** (Wi-Fi, BLE, USB OTG/CDC, SD/SPI, I2C, UART, GPIO/ADC, LittleFS):
+  - Docs: https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32s3/
+  - Examples: https://github.com/espressif/esp-idf/tree/v6.1.1/examples
